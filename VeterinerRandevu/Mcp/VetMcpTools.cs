@@ -1,4 +1,6 @@
 ﻿using System.ComponentModel;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using ModelContextProtocol.Server;
 using VeterinerRandevu.Data;
@@ -11,11 +13,24 @@ namespace VeterinerRandevu.Mcp
     {
         private readonly ApplicationDbContext _context;
         private readonly AppointmentService _appointmentService;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public VetMcpTools(ApplicationDbContext context, AppointmentService appointmentService)
+        public VetMcpTools(
+            ApplicationDbContext context,
+            AppointmentService appointmentService,
+            IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
             _appointmentService = appointmentService;
+            _httpContextAccessor = httpContextAccessor;
+        }
+
+        private (string? UserId, bool IsAdminOrVet) GetCurrentUser()
+        {
+            var user = _httpContextAccessor.HttpContext?.User;
+            var userId = user?.FindFirstValue(ClaimTypes.NameIdentifier);
+            var isAdminOrVet = user?.IsInRole("Admin") == true || user?.IsInRole("Veteriner") == true;
+            return (userId, isAdminOrVet);
         }
 
         [McpServerTool, Description("Belirtilen hizmet ve tarih için uygun veteriner hekim ve saatleri listeler.")]
@@ -27,12 +42,22 @@ namespace VeterinerRandevu.Mcp
             return await _appointmentService.GetAvailableSlotsAsync(hizmetId, date);
         }
 
-        [McpServerTool, Description("Belirtilen evcil hayvanın geçmiş ve yaklaşan aşı takvimini döner.")]
+        [McpServerTool, Description("Giriş yapmış kullanıcının evcil hayvanına ait geçmiş ve yaklaşan aşı takvimini döner.")]
         public async Task<object> asi_takvimi(string hayvanAdi)
         {
-            var vaccines = await _context.VaccineRecords
+            var (userId, isAdminOrVet) = GetCurrentUser();
+            if (string.IsNullOrEmpty(userId))
+                return new { error = "Bu aracı kullanmak için giriş yapmalısınız." };
+
+            var query = _context.VaccineRecords
                 .Include(v => v.Pet)
-                .Where(v => v.Pet != null && v.Pet.Name.ToLower() == hayvanAdi.ToLower())
+                .Where(v => v.Pet != null && v.Pet.Name.ToLower() == hayvanAdi.ToLower());
+
+            // Admin veya Veteriner değilse sadece kendi hayvanının verisini görebilir
+            if (!isAdminOrVet)
+                query = query.Where(v => v.Pet!.OwnerId == userId);
+
+            var vaccines = await query
                 .OrderByDescending(v => v.DateAdministered)
                 .Select(v => new
                 {
@@ -43,16 +68,28 @@ namespace VeterinerRandevu.Mcp
                 })
                 .ToListAsync();
 
-            return vaccines.Any() ? vaccines : new { message = $"{hayvanAdi} için aşı kaydı bulunamadı." };
+            return vaccines.Any() ? vaccines : new { message = $"{hayvanAdi} için yetkiniz dahilinde aşı kaydı bulunamadı." };
         }
 
-        [McpServerTool, Description("Bekliyor durumunda yeni bir randevu oluşturur; çakışma varsa nedenini açıklar.")]
-        public async Task<object> randevu_olustur(string ownerId, int petId, int hizmetId, int vetId, string tarihSaat)
+        [McpServerTool, Description("Giriş yapmış kullanıcı adına Bekliyor durumunda yeni bir randevu oluşturur; çakışma varsa nedenini açıklar.")]
+        public async Task<object> randevu_olustur(int petId, int hizmetId, int vetId, string tarihSaat)
         {
-            if (!DateTime.TryParse(tarihSaat, out var dt))
-                return new { success = false, message = "Geçersiz tarih/saat formatı." };
+            var (userId, isAdminOrVet) = GetCurrentUser();
+            if (string.IsNullOrEmpty(userId))
+                return new { success = false, message = "Randevu oluşturmak için giriş yapmalısınız." };
 
-            var result = await _appointmentService.CreateAppointmentAsync(ownerId, petId, hizmetId, vetId, dt);
+            if (!DateTime.TryParse(tarihSaat, out var dt))
+                return new { success = false, message = "Geçersiz tarih/saat formatı. Örnek: 2026-12-20 14:00" };
+
+            var pet = await _context.Pets.FindAsync(petId);
+            if (pet == null)
+                return new { success = false, message = "Evcil hayvan bulunamadı." };
+
+            // Başkasının hayvanına randevu oluşturulmasını engelle
+            if (!isAdminOrVet && pet.OwnerId != userId)
+                return new { success = false, message = "Bu evcil hayvan için randevu oluşturma yetkiniz yok." };
+
+            var result = await _appointmentService.CreateAppointmentAsync(pet.OwnerId, petId, hizmetId, vetId, dt);
             return new { result.Success, result.Message, AppointmentId = result.Appointment?.Id };
         }
     }

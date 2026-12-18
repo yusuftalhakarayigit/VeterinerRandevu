@@ -24,23 +24,29 @@
 <table class="table table-sm table-bordered">
     <thead><tr><th>Hizmet</th><th>Süre</th><th>Ücret</th><th></th></tr></thead>
     <tbody>
-        @foreach (var s in ViewBag.Services)
-        {
-<tr>
-    <form asp-action="EditService" method="post">
-        <input type="hidden" name="id" value="@s.Id" />
-        <td><input name="name" value="@s.Name" class="form-control form-control-sm" required /></td>
-        <td><input name="durationMinutes" type="number" value="@s.DurationMinutes" class="form-control form-control-sm" style="width:80px;" required /></td>
-        <td><input name="price" type="number" step="0.01" value="@s.Price" class="form-control form-control-sm" style="width:100px;" required /></td>
+@foreach (var s in ViewBag.Services)
+{
+    <tr>
+        <td>
+            <input form="edit-service-@s.Id" name="name" value="@s.Name" class="form-control form-control-sm" required />
+        </td>
+        <td>
+            <input form="edit-service-@s.Id" name="durationMinutes" type="number" value="@s.DurationMinutes" class="form-control form-control-sm" style="width:80px;" required />
+        </td>
+        <td>
+            <input form="edit-service-@s.Id" name="price" type="number" step="0.01" value="@s.Price" class="form-control form-control-sm" style="width:100px;" required />
+        </td>
         <td class="d-flex gap-1">
-            <button type="submit" class="btn btn-sm btn-warning">Güncelle</button>
-    </form>
+            <form id="edit-service-@s.Id" asp-action="EditService" method="post">
+                <input type="hidden" name="id" value="@s.Id" />
+                <button type="submit" class="btn btn-sm btn-warning">Güncelle</button>
+            </form>
             <form asp-action="DeleteService" asp-route-id="@s.Id" method="post">
-                <button class="btn btn-sm btn-danger">Sil</button>
+                <button type="submit" class="btn btn-sm btn-danger">Sil</button>
             </form>
         </td>
-</tr>
-        }
+    </tr>
+}
     </tbody>
 </table>
 <form asp-action="AddService" method="post" class="row g-2 mb-4">

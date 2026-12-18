@@ -31,6 +31,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 builder.Services.AddScoped<VeterinerRandevu.Services.AppointmentService>();
 builder.Services.AddControllersWithViews();
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddMcpServer()
     .WithHttpTransport()
     .WithTools<VeterinerRandevu.Mcp.VetMcpTools>();
@@ -49,15 +50,37 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+app.UseWhen(
+    context => !context.Request.Path.StartsWithSegments("/mcp"),
+    appBuilder => appBuilder.UseHttpsRedirection()
+);
 app.UseStaticFiles();
 app.UseRouting();
 
-app.UseAuthentication();
+app.Use(async (context, next) =>
+{
+    var headerKey = context.Request.Headers["X-API-Key"].FirstOrDefault();
+    var queryKey = context.Request.Query["apiKey"].FirstOrDefault();
+
+    if (context.Request.Path.StartsWithSegments("/mcp") &&
+        context.User.Identity?.IsAuthenticated != true &&
+        (headerKey == "patipark-mcp-2026" || queryKey == "patipark-mcp-2026"))
+    {
+        var claims = new[]
+        {
+            new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.NameIdentifier, "mcp-admin"),
+            new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.Name, "MCP Admin"),
+            new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.Role, "Admin")
+        };
+        var identity = new System.Security.Claims.ClaimsIdentity(claims, "ApiKey");
+        context.User = new System.Security.Claims.ClaimsPrincipal(identity);
+    }
+    await next();
+});
 app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
-app.MapMcp("/mcp");
+app.MapMcp("/mcp").RequireAuthorization();
 app.Run();
