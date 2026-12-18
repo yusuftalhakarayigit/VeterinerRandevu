@@ -25,8 +25,11 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
-    options.LoginPath = "/Account/Login";
-    options.AccessDeniedPath = "/Account/AccessDenied";
+    // Sunucu her yeniden başladığında çerez adı değişir; eski oturum otomatik düşer
+    options.Cookie.Name = $"PatiparkAuth_{Guid.NewGuid():N}";
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+    options.SlidingExpiration = false;
+    options.Cookie.MaxAge = null;
 });
 
 builder.Services.AddScoped<VeterinerRandevu.Services.AppointmentService>();
@@ -38,7 +41,7 @@ builder.Services.AddMcpServer()
 
 var app = builder.Build();
 
-// Başlangıç verilerini (Roller, Admin, Klinik, Hizmetler, Örnek Hekim) yükle
+// Başlangıç verilerini (Roller, Admin, Klinik, Hizmetler, Örnek Hekim vb.) yükle
 using (var scope = app.Services.CreateScope())
 {
     await DbInitializer.SeedAsync(scope.ServiceProvider);
@@ -56,6 +59,8 @@ app.UseWhen(
 );
 app.UseStaticFiles();
 app.UseRouting();
+
+app.UseAuthentication();
 
 app.Use(async (context, next) =>
 {
@@ -77,6 +82,7 @@ app.Use(async (context, next) =>
     }
     await next();
 });
+
 app.UseAuthorization();
 
 app.MapControllerRoute(
