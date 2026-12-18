@@ -1,0 +1,44 @@
+﻿@model VeterinerRandevu.Models.Entities.Pet
+@{ ViewData["Title"] = Model.Name + " Detay"; }
+<h2>@Model.Name (@Model.Species)</h2>
+<p><strong>Irk:</strong> @Model.Breed | <strong>Kilo:</strong> @Model.WeightKg kg | <strong>Doğum:</strong> @Model.BirthDate.ToShortDateString()</p>
+<hr />
+<h4>Aşı Geçmişi ve Yaklaşan Aşılar</h4>
+<table class="table table-bordered table-sm">
+    <thead><tr><th>Aşı Adı</th><th>Yapıldığı Tarih</th><th>Sonraki Doz</th><th>Not</th></tr></thead>
+    <tbody>
+        @foreach (var v in Model.Vaccines)
+        {
+            <tr>
+                <td>@v.VaccineName</td>
+                <td>@v.DateAdministered.ToShortDateString()</td>
+                <td>@(v.NextDueDate?.ToShortDateString() ?? "-")</td>
+                <td>@v.Notes</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<form asp-action="AddVaccine" method="post" class="row g-2 mb-4">
+    <input type="hidden" name="PetId" value="@Model.Id" />
+    <div class="col-md-3"><input name="VaccineName" class="form-control" placeholder="Aşı adı" required /></div>
+    <div class="col-md-2"><input name="DateAdministered" type="date" class="form-control" required /></div>
+    <div class="col-md-2"><input name="NextDueDate" type="date" class="form-control" /></div>
+    <div class="col-md-3"><input name="Notes" class="form-control" placeholder="Not (opsiyonel)" /></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-primary w-100">Aşı Ekle</button></div>
+</form>
+<h4>Randevu ve Muayene Geçmişi</h4>
+<table class="table table-striped table-sm">
+    <thead><tr><th>Tarih</th><th>Hizmet</th><th>Hekim</th><th>Durum</th><th>Muayene Notu</th></tr></thead>
+    <tbody>
+        @foreach (var a in Model.Appointments)
+        {
+            <tr>
+                <td>@a.AppointmentDate.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@a.Service?.Name</td>
+                <td>@a.Vet?.FullName</td>
+                <td>@a.Status</td>
+                <td>@(a.ExaminationNote ?? "-")</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,43 @@
+﻿@{ ViewData["Title"] = "Admin Paneli"; }
+<h2>Admin Yönetim Paneli</h2>
+<div class="row mb-4">
+    <div class="col-md-3"><div class="card p-3 bg-light"><h6>Toplam Randevu</h6><h3>@ViewBag.TotalAppointments</h3></div></div>
+    <div class="col-md-3"><div class="card p-3 bg-light"><h6>Onaylı/Tamamlanan Ciro</h6><h3>@ViewBag.TotalRevenue TL</h3></div></div>
+</div>
+
+<h4>Hizmetler</h4>
+<table class="table table-sm table-bordered">
+    <thead><tr><th>Hizmet</th><th>Süre</th><th>Ücret</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var s in ViewBag.Services)
+        {
+            <tr>
+                <td>@s.Name</td><td>@s.DurationMinutes dk</td><td>@s.Price TL</td>
+                <td><form asp-action="DeleteService" asp-route-id="@s.Id" method="post"><button class="btn btn-sm btn-danger">Sil</button></form></td>
+            </tr>
+        }
+    </tbody>
+</table>
+<form asp-action="AddService" method="post" class="row g-2 mb-4">
+    <div class="col-md-4"><input name="Name" class="form-control" placeholder="Hizmet adı" required /></div>
+    <div class="col-md-2"><input name="DurationMinutes" type="number" class="form-control" placeholder="Dk" required /></div>
+    <div class="col-md-2"><input name="Price" type="number" step="0.01" class="form-control" placeholder="Ücret" required /></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-success w-100">Hizmet Ekle</button></div>
+</form>
+
+<h4>Veteriner Hekimler</h4>
+<table class="table table-sm table-bordered">
+    <thead><tr><th>Ad Soyad</th><th>Uzmanlık</th><th>Telefon</th></tr></thead>
+    <tbody>
+        @foreach (var v in ViewBag.Vets)
+        {
+            <tr><td>@v.FullName</td><td>@v.Specialty</td><td>@v.Phone</td></tr>
+        }
+    </tbody>
+</table>
+<form asp-action="AddVet" method="post" class="row g-2">
+    <div class="col-md-4"><input name="FullName" class="form-control" placeholder="Ad Soyad" required /></div>
+    <div class="col-md-4"><input name="Specialty" class="form-control" placeholder="Uzmanlık" required /></div>
+    <div class="col-md-2"><input name="Phone" class="form-control" placeholder="Telefon" /></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-primary w-100">Hekim Ekle</button></div>
+</form>

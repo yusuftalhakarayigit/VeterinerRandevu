@@ -1,0 +1,28 @@
+﻿@model IEnumerable<VeterinerRandevu.Models.Entities.Pet>
+@{ ViewData["Title"] = "Evcil Hayvanlarım"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Evcil Hayvanlarım</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Yeni Evcil Hayvan</a>
+</div>
+<div class="row">
+    @foreach (var p in Model)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                @if (!string.IsNullOrEmpty(p.PhotoUrl))
+                {
+                    <img src="@p.PhotoUrl" class="card-img-top" style="height:200px;object-fit:cover;" />
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@p.Name</h5>
+                    <p class="card-text mb-1"><strong>Tür:</strong> @p.Species (@p.Breed)</p>
+                    <p class="card-text mb-2"><strong>Kilo:</strong> @p.WeightKg kg</p>
+                    <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">Detay & Aşılar</a>
+                    <form asp-action="Delete" asp-route-id="@p.Id" method="post" class="d-inline">
+                        <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Silmek istediğinize emin misiniz?')">Sil</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm text-center">
+    <div class="container-fluid py-4">
+        <h1 class="display-5 fw-bold text-primary">Patipark Veteriner Kliniği</h1>
+        <p class="fs-5 text-muted mt-3">
+            Evcil hayvanlarınızın sağlığı, aşı takibi ve online randevu işlemleri tek bir yerde.
+        </p>
+        <div class="mt-4 d-flex justify-content-center gap-3">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Pet" asp-action="Index" class="btn btn-primary btn-lg">Evcil Hayvanlarım</a>
+                <a asp-controller="Appointment" asp-action="Create" class="btn btn-success btn-lg">Hemen Randevu Al</a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Register" class="btn btn-success btn-lg">Üye Ol</a>
+                <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-lg">Giriş Yap</a>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row text-center g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm p-3">
+            <h5 class="card-title text-primary">Online Randevu</h5>
+            <p class="card-text text-muted">Uygun hekim ve saatleri çakışma olmadan kolayca seçip randevunuzu oluşturun.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm p-3">
+            <h5 class="card-title text-success">Aşı ve Muayene Takibi</h5>
+            <p class="card-text text-muted">Evcil hayvanınızın geçmiş aşılarını, sonraki doz tarihlerini ve hekim notlarını takip edin.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm p-3">
+            <h5 class="card-title text-info">Yapay Zekâ (MCP) Desteği</h5>
+            <p class="card-text text-muted">MCP sunucusu üzerinden uygun saatleri sorgulayın, aşı takvimini öğrenin ve randevu oluşturun.</p>
+        </div>
+    </div>
+</div>

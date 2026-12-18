@@ -1,0 +1,23 @@
+﻿@{ ViewData["Title"] = "Giriş Yap"; }
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow-sm p-4">
+            <h3 class="text-center mb-3">Giriş Yap</h3>
+            @if (ViewBag.Error != null) { <div class="alert alert-danger">@ViewBag.Error</div> }
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">E-posta</label>
+                    <input name="email" type="email" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Şifre</label>
+                    <input name="password" type="password" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+            </form>
+            <div class="text-center mt-3">
+                <a asp-action="Register">Hesabın yok mu? Üye Ol</a>
+            </div>
+        </div>
+    </div>
+</div>

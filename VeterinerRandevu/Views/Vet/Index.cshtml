@@ -1,0 +1,31 @@
+﻿@model IEnumerable<VeterinerRandevu.Models.Entities.Appointment>
+@{ ViewData["Title"] = "Veteriner Paneli"; }
+<h2>Veteriner Randevu Yönetimi</h2>
+@if (TempData["Success"] != null) { <div class="alert alert-success">@TempData["Success"]</div> }
+<table class="table table-bordered align-middle">
+    <thead><tr><th>Tarih</th><th>Hayvan</th><th>Sahibi</th><th>Hizmet</th><th>Durum</th><th>İşlem / Muayene Notu</th></tr></thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.AppointmentDate.ToString("dd.MM.yyyy HH:mm")</td>
+                <td><a asp-controller="Pet" asp-action="Details" asp-route-id="@a.PetId">@a.Pet?.Name</a></td>
+                <td>@a.Owner?.Email</td>
+                <td>@a.Service?.Name</td>
+                <td><span class="badge bg-secondary">@a.Status</span></td>
+                <td>
+                    <form asp-action="UpdateStatus" method="post" class="d-flex gap-2">
+                        <input type="hidden" name="id" value="@a.Id" />
+                        <select name="status" class="form-select form-select-sm" style="width:130px;">
+                            <option value="Onaylandi" selected="@(a.Status == VeterinerRandevu.Models.Entities.AppointmentStatus.Onaylandi)">Onayla</option>
+                            <option value="Reddedildi" selected="@(a.Status == VeterinerRandevu.Models.Entities.AppointmentStatus.Reddedildi)">Reddet</option>
+                            <option value="Tamamlandi" selected="@(a.Status == VeterinerRandevu.Models.Entities.AppointmentStatus.Tamamlandi)">Tamamlandı</option>
+                        </select>
+                        <input name="examinationNote" class="form-control form-control-sm" placeholder="Muayene notu..." value="@a.ExaminationNote" />
+                        <button type="submit" class="btn btn-sm btn-primary">Kaydet</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
