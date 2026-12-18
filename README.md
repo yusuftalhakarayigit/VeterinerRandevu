@@ -99,14 +99,14 @@ erDiagram
 ## 3. Ekran Görüntüleri
 
 ### Ana Sayfa
-![Ana Sayfa](screenshots/anamenu.png)
+![Ana Sayfa](VeterinerRandevu/screenshots/anamenu.png)
 
 ### Admin Yönetim Paneli
-![Admin Paneli 1](screenshots/admin1.png)
-![Admin Paneli 2](screenshots/admin2.png)
+![Admin Paneli 1](VeterinerRandevu/screenshots/admin1.png)
+![Admin Paneli 2](VeterinerRandevu/screenshots/admin2.png)
 
 ### Evcil Hayvanlarım ve Aşı Takibi
-![Evcil Hayvanlarım](screenshots/kopek1.png)
+![Evcil Hayvanlarım](VeterinerRandevu/screenshots/kopek1.png)
 
 ---
 
@@ -121,7 +121,7 @@ Veritabanındaki veriler üzerinde LINQ sorguları ile çalışan ve DTO döndü
 | `GET` | `/api/ClinicApi/pets/{petId}/vaccines` | İlgili evcil hayvanın aşı geçmişini ve sonraki doz tarihlerini döner | `200 OK`, `404 NotFound` |
 
 ### Örnek REST API Çıktısı
-![REST API Örnek](screenshots/restapi_ornek1.png)
+![REST API Örnek](VeterinerRandevu/screenshots/restapi_ornek1.png)
 
 ---
 
