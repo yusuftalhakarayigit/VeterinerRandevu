@@ -45,7 +45,7 @@ namespace VeterinerRandevu.Controllers
             var userId = _userManager.GetUserId(User);
             ViewBag.Pets = await _context.Pets.Where(p => p.OwnerId == userId).ToListAsync();
             ViewBag.Services = await _context.Services.ToListAsync();
-            ViewBag.Vets = await _context.Vets.ToListAsync();
+            ViewBag.Vets = await _context.Vets.Include(v => v.Availabilities).ToListAsync();
             return View();
         }
 
@@ -65,7 +65,7 @@ namespace VeterinerRandevu.Controllers
             ViewBag.Error = result.Message;
             ViewBag.Pets = await _context.Pets.Where(p => p.OwnerId == userId).ToListAsync();
             ViewBag.Services = await _context.Services.ToListAsync();
-            ViewBag.Vets = await _context.Vets.ToListAsync();
+            ViewBag.Vets = await _context.Vets.Include(v => v.Availabilities).ToListAsync();
             return View();
         }
 

@@ -17,7 +17,7 @@
                     <h5 class="card-title">@p.Name</h5>
                     <p class="card-text mb-1"><strong>Tür:</strong> @p.Species (@p.Breed)</p>
                     <p class="card-text mb-2"><strong>Kilo:</strong> @p.WeightKg kg</p>
-                    <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">Detay & Aşılar</a>
+                    <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">Detay & Aşılar</a><a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-warning">Düzenle</a>
                     <form asp-action="Delete" asp-route-id="@p.Id" method="post" class="d-inline">
                         <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Silmek istediğinize emin misiniz?')">Sil</button>
                     </form>

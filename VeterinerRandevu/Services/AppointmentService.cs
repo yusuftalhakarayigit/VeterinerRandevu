@@ -17,6 +17,8 @@ namespace VeterinerRandevu.Services
         public async Task<(bool IsAvailable, string Reason)> CheckAvailabilityAsync(
             int vetId, int serviceId, DateTime startTime)
         {
+            if (startTime < DateTime.Now)
+                return (false, "Geçmiş bir tarih veya saate randevu alınamaz.");
             var service = await _context.Services.FindAsync(serviceId);
             if (service == null) return (false, "Seçilen hizmet bulunamadı.");
 

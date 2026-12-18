@@ -3,9 +3,23 @@
 <h2>@Model.Name (@Model.Species)</h2>
 <p><strong>Irk:</strong> @Model.Breed | <strong>Kilo:</strong> @Model.WeightKg kg | <strong>Doğum:</strong> @Model.BirthDate.ToShortDateString()</p>
 <hr />
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
 <h4>Aşı Geçmişi ve Yaklaşan Aşılar</h4>
 <table class="table table-bordered table-sm">
-    <thead><tr><th>Aşı Adı</th><th>Yapıldığı Tarih</th><th>Sonraki Doz</th><th>Not</th></tr></thead>
+    <thead>
+        <tr>
+            <th>Aşı Adı</th>
+            <th>Yapıldığı Tarih</th>
+            <th>Sonraki Doz</th>
+            <th>Not</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
     <tbody>
         @foreach (var v in Model.Vaccines)
         {
@@ -14,6 +28,11 @@
                 <td>@v.DateAdministered.ToShortDateString()</td>
                 <td>@(v.NextDueDate?.ToShortDateString() ?? "-")</td>
                 <td>@v.Notes</td>
+                <td>
+                    <form asp-action="DeleteVaccine" asp-route-id="@v.Id" method="post" class="d-inline">
+                        <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Aşı kaydı silinsin mi?')">Sil</button>
+                    </form>
+                </td>
             </tr>
         }
     </tbody>

@@ -26,4 +26,30 @@
     </div>
     <button type="submit" class="btn btn-success">Randevu Oluştur</button>
     <a asp-action="Index" class="btn btn-secondary">İptal</a>
+    <div class="mt-4">
+    <h5>Veteriner Hekim Müsaitlik Saatleri</h5>
+    <div class="row">
+        @foreach (VeterinerRandevu.Models.Entities.Vet v in ViewBag.Vets)
+        {
+            <div class="col-md-6 mb-2">
+                <div class="card p-2">
+                    <strong>@v.FullName</strong> <span class="text-muted small">(@v.Specialty)</span>
+                    <ul class="mb-0 small">
+                        @if (v.Availabilities.Any())
+                        {
+                            @foreach (var av in v.Availabilities.OrderBy(a => a.DayOfWeek))
+                            {
+                                <li>@av.DayOfWeek: @av.StartTime.ToString(@"hh\:mm") - @av.EndTime.ToString(@"hh\:mm")</li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="text-danger">Müsaitlik saati tanımlanmamış</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        }
+    </div>
+</div>
 </form>
