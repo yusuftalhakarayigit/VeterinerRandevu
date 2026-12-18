@@ -99,14 +99,14 @@ erDiagram
 ## 3. Ekran Görüntüleri
 
 ### Ana Sayfa
-<img width="1920" height="895" alt="anamenu" src="[https://github.com/user-attachments/assets/64da99bc-33c4-4684-87fe-09ec5d4724d4](https://github.com/user-attachments/assets/64da99bc-33c4-4684-87fe-09ec5d4724d4)" />
+![Ana Sayfa](screenshots/anamenu.PNG)
 
 ### Admin Yönetim Paneli
-<img width="1920" height="900" alt="admin1" src="[https://github.com/user-attachments/assets/25719a2d-325e-4618-99d0-c962b064b0af](https://github.com/user-attachments/assets/25719a2d-325e-4618-99d0-c962b064b0af)" />
-<img width="1920" height="916" alt="admin2" src="[https://github.com/user-attachments/assets/a0f01605-8b79-4706-8ac8-945ef46cf242](https://github.com/user-attachments/assets/a0f01605-8b79-4706-8ac8-945ef46cf242)" />
+![Admin Paneli 1](screenshots/admin1.PNG)
+![Admin Paneli 2](screenshots/admin2.PNG)
 
 ### Evcil Hayvanlarım ve Aşı Takibi
-<img width="1549" height="761" alt="kopek1" src="[https://github.com/user-attachments/assets/6adea1ae-b7dc-4d69-8298-f86479dac485](https://github.com/user-attachments/assets/6adea1ae-b7dc-4d69-8298-f86479dac485)" />
+![Evcil Hayvanlarım](screenshots/kopek1.PNG)
 
 ---
 
@@ -121,7 +121,7 @@ Veritabanındaki veriler üzerinde LINQ sorguları ile çalışan ve DTO döndü
 | `GET` | `/api/ClinicApi/pets/{petId}/vaccines` | İlgili evcil hayvanın aşı geçmişini ve sonraki doz tarihlerini döner | `200 OK`, `404 NotFound` |
 
 ### Örnek REST API Çıktısı
-<img width="1020" height="219" alt="restapi_ornek1" src="[https://github.com/user-attachments/assets/3852c902-daa8-46a5-b3b3-914760b2a1c6](https://github.com/user-attachments/assets/3852c902-daa8-46a5-b3b3-914760b2a1c6)" />
+![REST API Örnek](screenshots/restapi_ornek1.PNG)
 
 ---
 
