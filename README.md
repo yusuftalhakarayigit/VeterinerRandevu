@@ -1,5 +1,4 @@
 # VeterinerRandevu
-@'
 # Patipark Veteriner Randevu Sistemi (VeterinerRandevu)
 
 - B251210383 — Yusuf Talha Karayiğit
