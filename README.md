@@ -133,6 +133,7 @@ Uygulama, yapay zekâ asistanlarının doğrudan çağırabileceği 3 adet MCP a
 | `randevu_olustur` | `petId`, `hizmetId`, `vetId`, `tarihSaat` | **Veri yazan araç.** `Bekliyor` durumunda randevu oluşturur; çakışma varsa nedenini açıklar. |
 
 ![Evcil Hayvanlarım](VeterinerRandevu/screenshots/kopek1.png)
+![Yapay Zeka Asistanı MCP Testi](VeterinerRandevu/screenshots/yapay_zeka_asistan.png)
 
 ---
 
