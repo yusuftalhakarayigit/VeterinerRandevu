@@ -105,9 +105,6 @@ erDiagram
 ![Admin Paneli 1](VeterinerRandevu/screenshots/admin1.png)
 ![Admin Paneli 2](VeterinerRandevu/screenshots/admin2.png)
 
-### Evcil Hayvanlarım ve Aşı Takibi
-![Evcil Hayvanlarım](VeterinerRandevu/screenshots/kopek1.png)
-
 ---
 
 ## 4. REST API Uçları ve Örnek İstek / Cevap
@@ -135,7 +132,7 @@ Uygulama, yapay zekâ asistanlarının doğrudan çağırabileceği 3 adet MCP a
 | `asi_takvimi` | `hayvanAdi` | Kullanıcının yetkisi dahilindeki evcil hayvanın geçmiş ve yaklaşan aşılarını döner. |
 | `randevu_olustur` | `petId`, `hizmetId`, `vetId`, `tarihSaat` | **Veri yazan araç.** `Bekliyor` durumunda randevu oluşturur; çakışma varsa nedenini açıklar. |
 
-*(MCP Inspector bağlantı/test ekran görüntülerini de bu başlığın altına sürükleyip bırakabilirsin.)*
+![Evcil Hayvanlarım](VeterinerRandevu/screenshots/kopek1.png)
 
 ---
 
